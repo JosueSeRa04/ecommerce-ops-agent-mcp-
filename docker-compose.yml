@@ -1,0 +1,15 @@
+services:
+  ops-api:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - OPS_DB_PATH=/data/ops_agent.db
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - WEBHOOK_SECRET=${WEBHOOK_SECRET:-}
+    volumes:
+      - ops_data:/data
+    restart: unless-stopped
+
+volumes:
+  ops_data:
